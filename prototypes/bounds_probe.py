@@ -5,7 +5,7 @@ Per iteration, on a fixed 20k-row sample with the full old-distance matrix:
   elkan     = fraction of the n*k distances that must be recomputed: centers j with d_old(x,j) - drift[j] < d1 + drift[own]
 """
 import sys, time, numpy as np, mlx.core as mx
-sys.path.insert(0, "/Users/satya/git/kmeans")
+sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[1]))
 from mlx_kmeans import core
 n, k, iters, ns = 300_000, 1024, 14, 20_000
 raw = np.fromfile("data/gist/gist_learn.fvecs", dtype=np.int32, count=n * 961).reshape(n, 961)

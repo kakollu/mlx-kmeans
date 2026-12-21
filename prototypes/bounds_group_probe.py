@@ -2,7 +2,7 @@
 For each iteration: fraction of points passing the group filter untouched (no centre distances at all, after the
 own-centre distance is recomputed), and the fraction of n*k centre distances visited = sum of visited group sizes."""
 import sys, time, numpy as np, mlx.core as mx
-sys.path.insert(0, "/Users/satya/git/kmeans")
+sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[1]))
 from mlx_kmeans import core
 n, k, iters, ns, G = 300_000, 1024, 12, 20_000, int(sys.argv[1]) if len(sys.argv) > 1 else 8
 raw = np.fromfile("data/gist/gist_learn.fvecs", dtype=np.int32, count=n * 961).reshape(n, 961)

@@ -7,7 +7,7 @@ bits and scores those centres exactly. Output must be identical to scoring every
 """
 import sys, time
 import numpy as np, mlx.core as mx
-sys.path.insert(0, "/Users/satya/git/kmeans")
+sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[1]))
 from mlx_kmeans import core
 
 # Stage 1: same structure as the one-pass tiles kernel, but emitting a survivor mask instead of an argmin.
@@ -114,7 +114,7 @@ rng = np.random.default_rng(0)
 eps = float(np.finfo(np.float32).eps)
 from bench import read_fvecs
 from pathlib import Path
-ROOT = Path("/Users/satya/git/kmeans")
+ROOT = Path(__file__).resolve().parents[1]
 
 for tag, path, k, m, iters in [("SIFT1M", "sift", 1024, 64, 5), ("SIFT1M", "sift", 1024, 96, 5),
                                ("SIFT1M", "sift", 256, 64, 5), ("SIFT1M", "sift", 4096, 64, 5)]:

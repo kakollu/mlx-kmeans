@@ -1,7 +1,7 @@
 """Step 3 prototype: tiles1's assignment (16 rows per simdgroup, X tiles in registers, R=4 candidates verified exactly)
 with the one-hot accumulation multiplying those same tiles. Partials per simdgroup, Kahan reduce. n % 16 == 0 here."""
 import sys, time, numpy as np, mlx.core as mx
-sys.path.insert(0, "/Users/satya/git/kmeans"); from mlx_kmeans import core
+sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[1])); from mlx_kmeans import core
 R = 4
 def med(f, r=5):
     f(); mx.synchronize(); ts = []

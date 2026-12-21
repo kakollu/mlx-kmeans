@@ -8,11 +8,11 @@
 Compared against the current approximate assignment (mx.matmul + one fused argmin pass)."""
 import sys, time
 import numpy as np, mlx.core as mx
-sys.path.insert(0, "/Users/satya/git/kmeans")
+sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[1]))
 from mlx_kmeans import core
 from bench import read_fvecs
 from pathlib import Path
-ROOT = Path("/Users/satya/git/kmeans")
+ROOT = Path(__file__).resolve().parents[1]
 
 def src(cpt, it):
     W = 16 * cpt
